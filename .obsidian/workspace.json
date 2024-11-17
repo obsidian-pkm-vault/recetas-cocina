@@ -4,35 +4,18 @@
     "type": "split",
     "children": [
       {
-        "id": "e26bfa04909161f1",
+        "id": "cc7e3d684116d049",
         "type": "tabs",
         "children": [
           {
-            "id": "97645930389d173f",
+            "id": "8e77cafdfc319959",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "recetas/index.md",
-                "mode": "source",
-                "source": false
-              }
-            }
-          },
-          {
-            "id": "5de7199c909f5c20",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "recetas/index.md",
-                "mode": "source",
-                "source": false
-              }
+              "type": "empty",
+              "state": {}
             }
           }
-        ],
-        "currentTab": 1
+        ]
       }
     ],
     "direction": "vertical"
@@ -98,7 +81,6 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "recetas/menus.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -115,7 +97,6 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "recetas/menus.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               }
@@ -137,9 +118,7 @@
             "type": "leaf",
             "state": {
               "type": "outline",
-              "state": {
-                "file": "recetas/menus.md"
-              }
+              "state": {}
             }
           }
         ]
@@ -161,45 +140,27 @@
       "webpage-html-export:Export Vault to HTML": false
     }
   },
-  "floating": {
-    "id": "7561b7254f1b504c",
-    "type": "floating",
-    "children": [
-      {
-        "id": "12bcdb91342adae2",
-        "type": "window",
-        "children": [
-          {
-            "id": "00dbf2533085d5ac",
-            "type": "tabs",
-            "children": [
-              {
-                "id": "a8fe136bb5f854e7",
-                "type": "leaf",
-                "state": {
-                  "type": "markdown",
-                  "state": {
-                    "file": "recetas/menus.md",
-                    "mode": "source",
-                    "source": false
-                  }
-                }
-              }
-            ]
-          }
-        ],
-        "direction": "vertical",
-        "x": 510,
-        "y": 656,
-        "width": 900,
-        "height": 500,
-        "maximize": false,
-        "zoom": 0
-      }
-    ]
-  },
-  "active": "a8fe136bb5f854e7",
+  "active": "8e77cafdfc319959",
   "lastOpenFiles": [
+    "recetas/index.md",
+    "recetas/recetario-libros/La-cocina-española-antigua.pdf",
+    "recetas/menus.md",
+    "recetas/receta-template.md",
+    "recetas/platos/ensaladas/ensalada-paraguaya.md",
+    "recetas/platos/ensaladas/ensalada-estilo-ale.md",
+    "recetas/platos/ensaladas/ensalada-arroz.md",
+    "recetas/platos/ensaladas/ensalada-americana.md",
+    "recetas/platos/arroces/img/paella.jpg",
+    "recetas/platos/arroces/img",
+    "recetas/platos/guiso-potaje/sopa-san-pancracio.md",
+    "script/dd-recipes-img-google-api.py",
+    "recetas/platos/guiso-potaje/sopa-cebolla.md",
+    "recetas/platos/guiso-potaje/sopa-carne.md",
+    "recetas/platos/guiso-potaje/sopa-ajo.md",
+    "recetas/platos/guiso-potaje/potaje-blanco.md",
+    "recetas/platos/guiso-potaje/locro.md",
+    "recetas/platos/guiso-potaje/crema-calabacin-queso.md",
+    "README.md",
     "recetas/postres/tartas/tarta-ricota.md",
     "recetas/postres/tartas/tarta-queso.md",
     "recetas/postres/tartas/tarta-piña.md",
@@ -210,22 +171,6 @@
     "recetas/postres/mousses/mousse-naranja.md",
     "recetas/postres/mousses/mousse-manzana.md",
     "recetas/postres/mousses/mousse-limon.md",
-    "recetas/postres/mousses/mousse-gofio.md",
-    "recetas/postres/mousses/mousse-chocolate.md",
-    "recetas/postres/helados/helado-gelatina-fresa.md",
-    "recetas/postres/flanes/flan-queso.md",
-    "recetas/postres/flanes/flan-limon.md",
-    "recetas/postres/flanes/flan-calabaza.md",
-    "recetas/postres/flanes/flan-cafe.md",
-    "recetas/postres/dulces/tiramisu.md",
-    "recetas/postres/dulces/sufle.md",
-    "recetas/postres/dulces/quesadilla.md",
-    "recetas/postres/dulces/quesada.md",
-    "recetas/postres/dulces/limones-rellenos.md",
-    "recetas/postres/dulces/leche-asada-canaria.md",
-    "recetas/postres/dulces/gelatina-piña.md",
-    "recetas/postres/dulces/fresones-a-la-crema.md",
-    "recetas/postres/dulces/cocadas.md",
     "web",
     "recetas/postres/tartas/img/tarta-de-manzana-y-hojaldre.jpg"
   ]
