@@ -10,7 +10,7 @@
     "postProcess": true,
     "displayProgress": true,
     "inlineHTML": false,
-    "exportPath": "D:\\Knowledge\\Vault\\Markdown-vault\\Cooking-vault\\recetas-cocina\\docs",
+    "exportPath": "D:\\Workspaces\\David7ce-user\\Obsidian-pkm-vault\\recetas-cocina\\docs",
     "filesToExport": [
       "bebidas",
       "comidas",
