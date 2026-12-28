@@ -4,10 +4,24 @@ import { normalize } from "./recipes.js";
 // Se dan por hechos en cualquier cocina: no cuentan como algo que falte.
 const STAPLES = ["sal", "agua", "aceite", "pimienta"];
 
+// Las notas mezclan el español de España y el de América.
+const SYNONYMS = [
+	["patata", "papa"],
+	["calabacin", "zapallito"],
+	["guisante", "arveja"],
+	["pimiento", "morron"],
+	["gamba", "camaron", "langostino"],
+];
+
+const stemOf = (term) => normalize(term).replace(/(es|s)$/, "");
+
 /** Singular o plural como palabra entera: "ajo" no coincide con "ajonjoli". */
 const matcher = (term) => {
-	const stem = normalize(term).replace(/(es|s)$/, "");
-	return stem ? new RegExp(`\\b${stem}(es|s)?\\b`) : null;
+	const stem = stemOf(term);
+	if (!stem) return null;
+	const group = SYNONYMS.find((words) => words.some((w) => stemOf(w) === stem));
+	const stems = group ? group.map(stemOf) : [stem];
+	return new RegExp(`\\b(${stems.join("|")})(es|s)?\\b`);
 };
 
 const STAPLE_PATTERNS = STAPLES.map(matcher);

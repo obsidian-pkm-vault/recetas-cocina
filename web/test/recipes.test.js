@@ -73,3 +73,8 @@ test("ordena por lo que se aprovecha y por lo que falta", () => {
 		],
 	);
 });
+
+test("entiende que patata y papa son lo mismo", () => {
+	const found = rank([{ ingredients: ["4 papas medianas"] }], ["patata"]);
+	assert.equal(found.length, 1);
+});
