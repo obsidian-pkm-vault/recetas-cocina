@@ -28,4 +28,5 @@ Las reglas de accesibilidad son las de la sección «Web» de `STANDARDS.md` (Ag
 Las secciones salen de la carpeta de cada nota (`SECTIONS` en `src/lib/recipes.js`); una carpeta nueva
 se añade ahí o la construcción falla. Las guías que no son recetas se excluyen en `src/lib/site.ts`.
 
-La web publicada hoy sigue siendo la exportación de Obsidian en `../docs`.
+Cada subida a `main` publica la web en GitHub Pages (`.github/workflows/web.yml`). `../docs` guarda la
+exportación antigua de Obsidian; para volver a ella, pon Pages en la rama `main`, carpeta `/docs`.

@@ -48,3 +48,11 @@ test("asigna sección y falla con una carpeta desconocida", () => {
 	assert.equal(sectionOf("comidas/platos"), "platos");
 	assert.throws(() => sectionOf("comidas/nueva"), /sin sección/);
 });
+
+test("la web antigua no cuenta como fuente", () => {
+	const recipe = parseRecipe(
+		"comidas/postres/flan.md",
+		'---\nsource: "https://obsidian-pkm-vault.github.io/recetas-cocina/recetas/postres/flan.html"\n---\n\n- x\n',
+	);
+	assert.equal(recipe.source, "");
+});

@@ -41,6 +41,7 @@ function frontmatter(raw) {
 	return { data, body: raw.slice(match[0].length) };
 }
 
+const OWN_SITE = "obsidian-pkm-vault.github.io/recetas-cocina";
 const isUrl = (value) =>
 	typeof value === "string" && /^https?:\/\//.test(value);
 
@@ -51,7 +52,11 @@ export function parseRecipe(file, raw) {
 
 	const h1 = body.match(/^# (.+)$/m)?.[1];
 	const image = body.match(/!\[[^\]]*\]\(([^)]+)\)/)?.[1] ?? data.image ?? "";
-	const source = [data.source, data.fuente, data.credit].find(isUrl) ?? "";
+	// Las notas propias citan la web antigua, que ya no existe: no son una fuente.
+	const source =
+		[data.source, data.fuente, data.credit]
+			.filter(isUrl)
+			.find((u) => !u.includes(OWN_SITE)) ?? "";
 
 	const ingredients = [];
 	// Nivel del encabezado "Ingredientes" abierto; 0 si no hay ninguno.
