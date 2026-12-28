@@ -55,4 +55,4 @@ tipo: Primer plato
 - Es ideal para acompañar platos principales o como plato único ligero.
 - Se conserva bien en el refrigerador por un día, pero es mejor consumirla el mismo día para disfrutar de su frescura.
 
-¡Disfruta de esta deliciosa ensalada paraguaya con el refrescante aderezo de yogur! 🥗🍍
+¡Disfruta de esta deliciosa ensalada paraguaya con el refrescante aderezo de yogur!

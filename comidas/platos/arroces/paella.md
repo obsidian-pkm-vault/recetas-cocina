@@ -53,4 +53,4 @@ tipo: Plato principal
 6. **Servir:**
    - Sirve la paella caliente directamente en la paellera o en platos individuales. Acompaña con unas rodajas de limón y disfruta de este delicioso plato tradicional español.
 
-¡Listo para disfrutar de una deliciosa paella! 🥘✨
+¡Listo para disfrutar de una deliciosa paella!

@@ -48,4 +48,4 @@ tipo: Primer plato
 - Puedes añadir otros ingredientes como cilantro, cebolla morada, o incluso frutos secos para darle más sabor y textura.
 - Almacenamiento: Se conserva bien en el refrigerador por uno o dos días, pero es mejor consumirla el mismo día para disfrutar de su frescura.
 
-¡Disfruta tu ensalada de arroz fresca y llena de color! 🥗🍚
+¡Disfruta tu ensalada de arroz fresca y llena de color!
