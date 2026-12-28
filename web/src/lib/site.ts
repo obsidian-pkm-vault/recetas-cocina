@@ -2,15 +2,14 @@
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import type { ImageMetadata } from "astro";
-import { categoryName, parseRecipe } from "./recipes.js";
+import { parseRecipe, SECTIONS, sectionOf } from "./recipes.js";
 
 export type Recipe = ReturnType<typeof parseRecipe>;
-export interface Folder {
-	slug: string;
-	name: string;
-	folders: Folder[];
-	recipes: Recipe[];
-}
+// Guías de maridaje: no son recetas.
+const notRecipes = new Set([
+	"bebidas/cheese-with-wine",
+	"bebidas/wine-with-cheese",
+]);
 
 const vault = path.resolve(process.cwd(), "..");
 
@@ -33,38 +32,18 @@ function load(): Recipe[] {
 		seen.set(recipe.slug, times);
 		if (times > 1) recipe.slug += `-${times}`;
 	}
-	return recipes.sort((a, b) => a.title.localeCompare(b.title, "es"));
+	return recipes
+		.filter((r) => !notRecipes.has(r.slug))
+		.sort((a, b) => a.title.localeCompare(b.title, "es"));
 }
 
 export const recipes = load();
 
-function folder(slug: string): Folder {
-	const depth = slug ? slug.split("/").length : 0;
-	const inside = recipes.filter(
-		(r) => !slug || r.category === slug || r.category.startsWith(`${slug}/`),
-	);
-	const children = new Set(
-		inside
-			.filter((r) => r.category !== slug)
-			.map((r) =>
-				r.category
-					.split("/")
-					.slice(0, depth + 1)
-					.join("/"),
-			),
-	);
-	return {
-		slug,
-		name: categoryName(slug),
-		folders: [...children].sort().map(folder),
-		recipes: inside.filter((r) => r.category === slug),
-	};
-}
-
-export const tree = folder("");
-export const folders: Folder[] = (function flatten(list: Folder[]): Folder[] {
-	return list.flatMap((f) => [f, ...flatten(f.folders)]);
-})(tree.folders);
+export const sections = Object.entries(SECTIONS).map(([id, name]) => ({
+	id,
+	name,
+	recipes: recipes.filter((r) => sectionOf(r.category) === id),
+}));
 
 export const url = (slug = "") =>
 	`${import.meta.env.BASE_URL.replace(/\/$/, "")}/${slug ? `${slug}/` : ""}`;

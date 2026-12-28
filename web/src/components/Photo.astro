@@ -6,17 +6,19 @@ interface Props {
 	recipe: Recipe;
 	width: number;
 	eager?: boolean;
+	/** Vacío cuando el nombre de la receta ya aparece al lado. */
+	alt?: string;
 	class?: string;
 }
-const { recipe, width, eager = false, class: className } = Astro.props;
+const { recipe, width, eager = false, alt = recipe.title, class: className } = Astro.props;
 const src = photo(recipe);
 const loading = eager ? "eager" : "lazy";
 ---
 
 {
 	typeof src === "string" ? (
-		<img class={className} src={src} alt={recipe.title} loading={loading} decoding="async" />
+		<img class={className} src={src} alt={alt} loading={loading} decoding="async" />
 	) : src ? (
-		<Image class={className} src={src} alt={recipe.title} width={Math.min(width, src.width)} loading={loading} />
+		<Image class={className} src={src} alt={alt} width={Math.min(width, src.width)} loading={loading} />
 	) : null
 }

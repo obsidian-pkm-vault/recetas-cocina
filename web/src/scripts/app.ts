@@ -1,58 +1,71 @@
 import { normalize } from "../lib/recipes.js";
+import "./settings";
+import "./steps";
 
 interface Entry {
-	title: string;
 	href: string;
 	text: string;
 }
 
-function element<T extends HTMLElement>(id: string): T {
-	const found = document.getElementById(id);
-	if (!found) throw new Error(`Falta #${id}`);
-	return found as T;
-}
-
-element("theme").addEventListener("click", () => {
-	const root = document.documentElement;
-	const dark = root.dataset.theme
-		? root.dataset.theme === "dark"
-		: matchMedia("(prefers-color-scheme: dark)").matches;
-	root.dataset.theme = dark ? "light" : "dark";
-	localStorage.setItem("theme", root.dataset.theme);
-});
-
-const menu = element("menu");
-menu.addEventListener("click", () => {
-	const open = element("sidebar").classList.toggle("open");
-	menu.setAttribute("aria-expanded", String(open));
-});
-
-const input = element<HTMLInputElement>("search");
-const results = element("results");
-const count = element("count");
+const sidebar = document.getElementById("sidebar") as HTMLElement;
+const menu = document.getElementById("menu") as HTMLButtonElement;
+const input = document.getElementById("search") as HTMLInputElement;
+const count = document.getElementById("count") as HTMLElement;
+const groups = [...sidebar.querySelectorAll("details")].map((group) => ({
+	group,
+	open: group.open,
+}));
 let index: Promise<Entry[]> | undefined;
 
-input.addEventListener("input", async () => {
-	index ??= fetch(document.body.dataset.index ?? "").then((r) => r.json());
+function toggleMenu(open = !sidebar.classList.contains("open")) {
+	sidebar.classList.toggle("open", open);
+	menu.setAttribute("aria-expanded", String(open));
+}
+
+/** Filtra el propio listado: se ven las secciones que tengan alguna receta que coincida. */
+async function search() {
 	const words = normalize(input.value).split(" ").filter(Boolean);
-	const entries = await index;
+	index ??= fetch(document.body.dataset.index ?? "").then((r) => r.json());
 	// Todas las palabras deben aparecer: "pollo arroz" busca ambos ingredientes.
-	const found = words.length
-		? entries.filter((e) => words.every((w: string) => e.text.includes(w)))
-		: [];
-	results.replaceChildren(
-		...found.map((entry) => {
-			const item = document.createElement("li");
-			const link = document.createElement("a");
-			link.href = entry.href;
-			link.textContent = entry.title;
-			item.append(link);
-			return item;
-		}),
+	const found = new Set(
+		(await index)
+			.filter((e) => words.every((w: string) => e.text.includes(w)))
+			.map((e) => e.href),
 	);
-	results.hidden = !words.length;
-	element("tree").hidden = words.length > 0;
+	let total = 0;
+	for (const { group, open } of groups) {
+		let visible = 0;
+		for (const item of group.querySelectorAll("li")) {
+			item.hidden = !found.has(
+				item.querySelector("a")?.getAttribute("href") ?? "",
+			);
+			if (!item.hidden) visible++;
+		}
+		group.hidden = visible === 0;
+		group.open = words.length ? visible > 0 : open;
+		total += visible;
+	}
 	count.textContent = words.length
-		? `${found.length} ${found.length === 1 ? "receta" : "recetas"}`
+		? `${total} ${total === 1 ? "receta" : "recetas"}`
 		: "";
+}
+
+menu.addEventListener("click", () => toggleMenu());
+input.addEventListener("input", search);
+document.addEventListener("keydown", (event) => {
+	const typing =
+		event.target instanceof HTMLInputElement && event.target.type === "search";
+	if (event.key === "/" && !typing) {
+		event.preventDefault();
+		toggleMenu(true);
+		input.focus();
+	} else if (event.key === "Escape") {
+		if (input.value) {
+			input.value = "";
+			search();
+		} else toggleMenu(false);
+		document
+			.querySelector<HTMLDetailsElement>(".settings")
+			?.removeAttribute("open");
+	}
 });

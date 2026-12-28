@@ -1,14 +1,13 @@
 ---
 import "../styles/global.css";
-import Tree from "../components/Tree.astro";
-import { tree, url } from "../lib/site";
+import Settings from "../components/Settings.astro";
+import { sections, url } from "../lib/site";
 
 interface Props {
 	title: string;
 	current?: string;
-	sections?: { id: string; text: string }[];
 }
-const { title, current = "", sections = [] } = Astro.props;
+const { title, current = "" } = Astro.props;
 ---
 
 <!doctype html>
@@ -25,47 +24,48 @@ const { title, current = "", sections = [] } = Astro.props;
 		/>
 		<title>{title} · Recetas</title>
 		<script is:inline>
-			const theme = localStorage.getItem("theme");
-			if (theme) document.documentElement.dataset.theme = theme;
+			// Antes de pintar, para que la página no parpadee con los ajustes por defecto.
+			try {
+				Object.assign(document.documentElement.dataset, JSON.parse(localStorage.getItem("prefs") ?? "{}"));
+			} catch {}
 		</script>
 	</head>
 	<body data-index={`${url()}search.json`}>
 		<a class="skip" href="#content">Saltar al contenido</a>
 		<header class="bar">
-			<button type="button" id="menu" aria-controls="sidebar" aria-expanded="false">☰ Menú</button>
-			<a href={url()}>Recetas</a>
+			<button type="button" id="menu" aria-controls="sidebar" aria-expanded="false">☰ Recetas</button>
+			<a class="home" href={url()}>Recetario</a>
+			<Settings />
 		</header>
 		<div class="layout">
 			<nav id="sidebar" aria-label="Recetas">
-				<p class="home"><a href={url()}>Recetas de cocina</a></p>
 				<label class="search">
 					<span class="visually-hidden">Buscar por nombre o ingrediente</span>
-					<input type="search" id="search" placeholder="Buscar plato o ingrediente…" autocomplete="off" />
+					<input type="search" id="search" placeholder="Plato o ingrediente" autocomplete="off" />
 				</label>
 				<p id="count" class="muted" role="status"></p>
-				<ul id="results" hidden></ul>
-				<div id="tree"><Tree folder={tree} current={current} /></div>
+				{
+					sections.map((section) => (
+						<details open={section.recipes.some((r) => r.slug === current) || current === section.id}>
+							<summary>
+								{section.name} <span class="muted">{section.recipes.length}</span>
+							</summary>
+							<ul>
+								{section.recipes.map((r) => (
+									<li>
+										<a href={url(r.slug)} aria-current={current === r.slug ? "page" : undefined}>
+											{r.title}
+										</a>
+									</li>
+								))}
+							</ul>
+						</details>
+					))
+				}
 			</nav>
 			<main id="content" tabindex="-1">
 				<slot />
 			</main>
-			<aside>
-				<button type="button" id="theme">Cambiar tema</button>
-				{
-					sections.length > 0 && (
-						<nav aria-label="En esta receta">
-							<p class="muted">En esta receta</p>
-							<ul>
-								{sections.map((s) => (
-									<li>
-										<a href={`#${s.id}`}>{s.text}</a>
-									</li>
-								))}
-							</ul>
-						</nav>
-					)
-				}
-			</aside>
 		</div>
 		<script src="../scripts/app.ts"></script>
 	</body>

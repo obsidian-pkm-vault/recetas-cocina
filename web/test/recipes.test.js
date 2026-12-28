@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { parseRecipe, slugify } from "../src/lib/recipes.js";
+import { parseRecipe, sectionOf, slugify } from "../src/lib/recipes.js";
 
 test("slugify quita acentos y signos", () => {
 	assert.equal(
@@ -18,9 +18,9 @@ test("unifica encabezados y recoge ingredientes, fuente y foto", () => {
 	assert.equal(recipe.source, "https://example.com/pollo");
 	assert.equal(recipe.image, "img/platos/pollo.jpg");
 	assert.deepEqual(recipe.ingredients, ["1 pollo"]);
-	assert.deepEqual(
-		recipe.sections.map((s) => s.text),
-		["Ingredientes", "Preparación"],
+	assert.match(
+		recipe.html,
+		/<h2>Ingredientes<\/h2>[\s\S]*<h2>Preparación<\/h2>/,
 	);
 	assert.doesNotMatch(recipe.html, /<h1|<img|Source:/);
 });
@@ -33,4 +33,18 @@ test("acepta la cabecera antigua y no copia HTML incrustado", () => {
 	assert.equal(recipe.title, "Café");
 	assert.deepEqual(recipe.tags, ["cafe", "bebida"]);
 	assert.doesNotMatch(recipe.html, /script/);
+});
+
+test("recoge ingredientes bajo encabezados de tercer nivel", () => {
+	const recipe = parseRecipe(
+		"comidas/platos/pizzas/pizza.md",
+		"## Receta 1\n\n### Ingredientes para 2\n\n#### Salsa\n\n- tomate\n\n### Instrucciones\n\n- hornear\n",
+	);
+	assert.deepEqual(recipe.ingredients, ["tomate"]);
+});
+
+test("asigna sección y falla con una carpeta desconocida", () => {
+	assert.equal(sectionOf("comidas/postres/tartas"), "postres");
+	assert.equal(sectionOf("comidas/platos"), "platos");
+	assert.throws(() => sectionOf("comidas/nueva"), /sin sección/);
 });

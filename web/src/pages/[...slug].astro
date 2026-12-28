@@ -2,37 +2,32 @@
 import Cards from "../components/Cards.astro";
 import Photo from "../components/Photo.astro";
 import Base from "../layouts/Base.astro";
-import { categoryName } from "../lib/recipes.js";
-import { type Folder, folders, type Recipe, recipes, url } from "../lib/site";
+import { SECTIONS, sectionOf } from "../lib/recipes.js";
+import { type Recipe, recipes, sections, url } from "../lib/site";
+
+type Section = (typeof sections)[number];
 
 export function getStaticPaths() {
 	return [
-		...recipes.map((recipe) => ({ params: { slug: recipe.slug }, props: { recipe, folder: undefined } })),
-		...folders.map((folder) => ({ params: { slug: folder.slug }, props: { recipe: undefined, folder } })),
+		...recipes.map((recipe) => ({ params: { slug: recipe.slug }, props: { recipe, section: undefined } })),
+		...sections.map((section) => ({ params: { slug: `seccion/${section.id}` }, props: { recipe: undefined, section } })),
 	];
 }
 
 interface Props {
 	recipe?: Recipe;
-	folder?: Folder;
+	section?: Section;
 }
-const { recipe, folder } = Astro.props;
-const inside = folder
-	? recipes.filter((r) => r.category === folder.slug || r.category.startsWith(`${folder.slug}/`))
-	: [];
+const { recipe, section } = Astro.props;
+const parent = recipe && sectionOf(recipe.category);
 ---
 
 {
-	recipe ? (
-		<Base title={recipe.title} current={recipe.slug} sections={recipe.sections}>
+	recipe && parent ? (
+		<Base title={recipe.title} current={recipe.slug}>
 			<article>
 				<p class="muted">
-					{recipe.category.split("/").map((part: string, i: number, all: string[]) => (
-						<>
-							{i > 0 && " › "}
-							<a href={url(all.slice(0, i + 1).join("/"))}>{categoryName(part)}</a>
-						</>
-					))}
+					<a href={url(`seccion/${parent}`)}>{SECTIONS[parent as keyof typeof SECTIONS]}</a>
 					{recipe.time && ` · ${recipe.time}`}
 				</p>
 				<h1>{recipe.title}</h1>
@@ -46,7 +41,12 @@ const inside = folder
 						))}
 					</ul>
 				)}
-				<Fragment set:html={recipe.html} />
+				<div id="recipe">
+					<Fragment set:html={recipe.html} />
+				</div>
+				<button type="button" id="reset" hidden>
+					Desmarcar todo
+				</button>
 				{recipe.source && !recipe.html.includes(`href="${recipe.source}"`) && (
 					<p>
 						<a class="source" href={recipe.source} rel="noopener noreferrer">
@@ -57,9 +57,9 @@ const inside = folder
 			</article>
 		</Base>
 	) : (
-		<Base title={folder?.name ?? ""} current={folder?.slug}>
-			<h1>{folder?.name}</h1>
-			<Cards recipes={inside} />
+		<Base title={section?.name ?? ""} current={section?.id}>
+			<h1>{section?.name}</h1>
+			<Cards recipes={section?.recipes ?? []} />
 		</Base>
 	)
 }

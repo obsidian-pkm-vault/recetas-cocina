@@ -54,32 +54,28 @@ export function parseRecipe(file, raw) {
 	const source = [data.source, data.fuente, data.credit].find(isUrl) ?? "";
 
 	const ingredients = [];
-	let inIngredients = false;
+	// Nivel del encabezado "Ingredientes" abierto; 0 si no hay ninguno.
+	let level = 0;
 	const lines = [];
 	// Al importar, las unidades sueltas quedaron como "2count Pechuga".
 	for (const line of body.replace(/(\d)count\b/g, "$1").split("\n")) {
-		const heading = line.match(/^## +(.*?):? *$/);
+		const heading = line.match(/^(#{2,4}) +(.*?):? *$/);
 		if (heading) {
-			const title = HEADINGS[heading[1].toLowerCase()] ?? heading[1];
-			inIngredients = title === "Ingredientes";
-			lines.push(`## ${title}`);
+			const [, marks, text] = heading;
+			const title = HEADINGS[text.toLowerCase()] ?? text;
+			if (/^ingredient/i.test(title)) level = marks.length;
+			else if (marks.length <= level) level = 0;
+			lines.push(`${marks} ${title}`);
 			continue;
 		}
 		// Título, foto y metadatos ya salen en la cabecera de la página.
 		if (/^# |^!\[|^\*\*(Tags|Source|Active time):\*\*/.test(line)) continue;
-		const item = inIngredients && line.match(/^\s*[-*] +(.+)$/);
+		const item = level && line.match(/^\s*[-*+] +(.+)$/);
 		if (item) ingredients.push(item[1]);
 		lines.push(line);
 	}
 
-	const sections = [];
-	const html = marked
-		.parse(lines.join("\n"), { async: false })
-		.replace(/<h2>(.*?)<\/h2>/g, (_, text) => {
-			const id = slugify(text);
-			sections.push({ id, text: text.replace(/<[^>]+>/g, "") });
-			return `<h2 id="${id}">${text}</h2>`;
-		});
+	const html = marked.parse(lines.join("\n"), { async: false });
 
 	const tags = (Array.isArray(data.tags) ? data.tags : [])
 		.map((tag) => String(tag).replace("#", "").trim())
@@ -96,21 +92,34 @@ export function parseRecipe(file, raw) {
 		source,
 		tags,
 		ingredients,
-		sections,
 		html,
 	};
 }
 
-export const categoryName = (slug) => {
-	const last = slug.split("/").at(-1) ?? "";
-	const names = {
-		acompanamiento: "Acompañamiento",
-		"guiso-potaje": "Guisos y potajes",
-	};
-	return (
-		names[last] ??
-		last.charAt(0).toUpperCase() + last.slice(1).replace(/-/g, " ")
-	);
+// Secciones del listado, en el orden en que se muestran.
+export const SECTIONS = {
+	arroces: "Arroces",
+	carnes: "Carnes",
+	ensaladas: "Ensaladas",
+	"guiso-potaje": "Guisos y potajes",
+	papas: "Papas",
+	pastas: "Pastas",
+	pescados: "Pescados",
+	pizzas: "Pizzas",
+	verduras: "Verduras",
+	platos: "Otros platos",
+	panes: "Panes",
+	salsas: "Salsas",
+	postres: "Postres",
+	bebidas: "Bebidas",
 };
+
+/** Carpeta de la nota → sección. Los postres van juntos aunque tengan subcarpetas. */
+export function sectionOf(category) {
+	const parts = category.split("/");
+	const id = parts.includes("postres") ? "postres" : parts.at(-1);
+	if (!(id in SECTIONS)) throw new Error(`Carpeta sin sección: ${category}`);
+	return id;
+}
 
 export const normalize = (text) => slugify(text).replace(/-/g, " ");
