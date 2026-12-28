@@ -1,25 +1,28 @@
 ---
+import Icon from "./Icon.astro";
+
 const groups = [
-	{ key: "scale", label: "Tamaño de letra", icon: "🔠", options: { "": "Normal", lg: "Grande", xl: "Muy grande", xxl: "Máximo" } },
-	{ key: "theme", label: "Tema", icon: "🌓", options: { "": "Sistema", light: "☀️ Claro", dark: "🌙 Oscuro" } },
-	{ key: "contrast", label: "Contraste", icon: "👁️", options: { "": "Sistema", normal: "Normal", more: "Alto" } },
+	{ key: "scale", label: "Tamaño de letra", icon: "letra", options: { "": "Normal", lg: "Grande", xl: "Muy grande", xxl: "Máximo" } },
+	{ key: "theme", label: "Tema", icon: "tema", options: { "": "Sistema", light: "Claro", dark: "Oscuro" } },
+	{ key: "contrast", label: "Contraste", icon: "contraste", options: { "": "Sistema", normal: "Normal", more: "Alto" } },
 ];
 ---
 
 <details class="settings">
 	<summary>
-		<span aria-hidden="true">⚙️</span> Ajustes
+		<Icon name="ajustes" /> Ajustes
 	</summary>
 	<form>
 		{
 			groups.map((group) => (
 				<fieldset>
 					<legend>
-						<span aria-hidden="true">{group.icon}</span> {group.label}
+						<Icon name={group.icon} /> {group.label}
 					</legend>
 					{Object.entries(group.options).map(([value, label]) => (
 						<label>
 							<input type="radio" name={group.key} value={value} checked={value === ""} />
+							{group.key === "theme" && value && <Icon name={value === "light" ? "claro" : "oscuro"} />}
 							{label}
 						</label>
 					))}

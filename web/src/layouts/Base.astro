@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import Icon from "../components/Icon.astro";
 import Settings from "../components/Settings.astro";
 import { sections, url } from "../lib/site";
 
@@ -20,7 +21,7 @@ const { title, current = "" } = Astro.props;
 		<meta name="robots" content="noindex" />
 		<link
 			rel="icon"
-			href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍲</text></svg>"
+			href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236a4bd1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3a4 4 0 0 1 3.91 3.15A4 4 0 0 1 18 13.87V21H6v-7.13a4 4 0 1 1 2.1-7.72A4 4 0 0 1 12 3M6.16 17H18'/></svg>"
 		/>
 		<title>{title} · Recetas</title>
 		<script is:inline>
@@ -33,9 +34,9 @@ const { title, current = "" } = Astro.props;
 	<body data-index={`${url()}search.json`}>
 		<a class="skip" href="#content">Saltar al contenido</a>
 		<header class="bar">
-			<button type="button" id="menu" aria-controls="sidebar" aria-expanded="false">☰ Recetas</button>
+			<button type="button" id="menu" aria-controls="sidebar" aria-expanded="false"><Icon name="menu" /> Recetas</button>
 			<a class="home" href={url()}>
-				<span aria-hidden="true">🍲</span> Recetario
+				<Icon name="recetario" /> Recetario
 			</a>
 			<Settings />
 		</header>
@@ -50,7 +51,7 @@ const { title, current = "" } = Astro.props;
 					sections.map((section) => (
 						<details open={section.recipes.some((r) => r.slug === current) || current === section.id}>
 							<summary>
-								<span aria-hidden="true">{section.icon}</span> {section.name} <span class="muted">{section.recipes.length}</span>
+								<Icon name={section.id} /> {section.name} <span class="muted">{section.recipes.length}</span>
 							</summary>
 							<ul>
 								{section.recipes.map((r) => (

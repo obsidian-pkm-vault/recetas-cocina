@@ -69,12 +69,24 @@ function checkbox({ node }: Item, onChange: () => void): Control {
 /** Sin casilla a la vista: se pulsa el propio texto, o Intro y espacio con el teclado. */
 function toggle({ node }: Item, onChange: () => void): Control {
 	const text = wrapText(node);
-	text.tabIndex = 0;
-	text.setAttribute("role", "button");
-	text.setAttribute("aria-pressed", "false");
-	const set = (done: boolean) =>
-		text.setAttribute("aria-pressed", String(done));
-	const get = () => text.getAttribute("aria-pressed") === "true";
+	// Un paso con enlaces no puede ser un botón (quedaría un control dentro de otro):
+	// lleva uno aparte, oculto a la vista, para el teclado y el lector de pantalla.
+	let button: HTMLElement = text;
+	if (text.querySelector("a")) {
+		button = document.createElement("button");
+		button.className = "visually-hidden";
+		button.textContent = "Marcar paso";
+		node.prepend(button);
+	} else {
+		text.tabIndex = 0;
+		text.setAttribute("role", "button");
+	}
+	const get = () => text.classList.contains("done");
+	const set = (done: boolean) => {
+		text.classList.toggle("done", done);
+		button.setAttribute("aria-pressed", String(done));
+	};
+	set(false);
 	const flip = () => {
 		set(!get());
 		onChange();
@@ -84,12 +96,14 @@ function toggle({ node }: Item, onChange: () => void): Control {
 		if (!(event.target as Element).closest("a") && !getSelection()?.toString())
 			flip();
 	});
-	text.addEventListener("keydown", (event) => {
-		if (event.target !== text || (event.key !== "Enter" && event.key !== " "))
-			return;
-		event.preventDefault();
-		flip();
-	});
+	// Un <button> ya responde a Intro y espacio; el texto con role="button", no.
+	if (button !== text) button.addEventListener("click", flip);
+	else
+		text.addEventListener("keydown", (event) => {
+			if (event.key !== "Enter" && event.key !== " ") return;
+			event.preventDefault();
+			flip();
+		});
 	return { get, set };
 }
 

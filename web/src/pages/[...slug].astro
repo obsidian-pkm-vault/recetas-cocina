@@ -1,4 +1,5 @@
 ---
+import Icon from "../components/Icon.astro";
 import Cards from "../components/Cards.astro";
 import Photo from "../components/Photo.astro";
 import Base from "../layouts/Base.astro";
@@ -27,8 +28,7 @@ const parent = recipe && sectionOf(recipe.category);
 		<Base title={recipe.title} current={recipe.slug}>
 			<article>
 				<p class="muted">
-					<a href={url(`seccion/${parent}`)}><span aria-hidden="true">{SECTIONS[parent as keyof typeof SECTIONS].icon}</span>{" "}
-						{SECTIONS[parent as keyof typeof SECTIONS].name}
+					<a href={url(`seccion/${parent}`)}><Icon name={parent} /> {SECTIONS[parent as keyof typeof SECTIONS]}
 					</a>
 					{recipe.time && ` · ${recipe.time}`}
 				</p>
@@ -39,7 +39,7 @@ const parent = recipe && sectionOf(recipe.category);
 						{recipe.tags.map((tag: string) => (
 							<li>
 								<span>
-									{tag in SECTIONS && <span aria-hidden="true">{SECTIONS[tag as keyof typeof SECTIONS].icon} </span>}
+									{tag in SECTIONS && <Icon name={tag} />}
 									{tag}
 								</span>
 							</li>
@@ -64,7 +64,7 @@ const parent = recipe && sectionOf(recipe.category);
 	) : (
 		<Base title={section?.name ?? ""} current={section?.id}>
 			<h1>
-				<span aria-hidden="true">{section?.icon}</span> {section?.name}
+				{section && <Icon name={section.id} />} {section?.name}
 			</h1>
 			<Cards recipes={section?.recipes ?? []} />
 		</Base>

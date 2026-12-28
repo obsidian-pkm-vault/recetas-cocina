@@ -93,6 +93,19 @@ button {
 	cursor: pointer;
 }
 
+.icon {
+	width: 1.15em;
+	height: 1.15em;
+	vertical-align: -0.2em;
+	fill: none;
+	stroke: var(--accent);
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+:root[data-contrast="more"] #sidebar [aria-current="page"] .icon {
+	stroke: currentColor;
+}
 .muted {
 	color: var(--muted);
 	font-size: 0.875rem;
@@ -228,6 +241,10 @@ article li {
 ul > .ingredient {
 	list-style: none;
 }
+/* El botón oculto no se ve: el foco se marca en el paso. */
+.step:has(> button:focus-visible) {
+	outline: 2px solid var(--accent);
+}
 .step p {
 	margin: 0;
 }
@@ -244,7 +261,7 @@ ul > .ingredient {
 	accent-color: var(--accent);
 }
 .ingredient input:checked + span,
-[aria-pressed="true"] {
+.done {
 	text-decoration: line-through;
 	color: var(--muted);
 }

@@ -103,20 +103,20 @@ export function parseRecipe(file, raw) {
 
 // Secciones del listado, en el orden en que se muestran.
 export const SECTIONS = {
-	arroces: { name: "Arroces", icon: "🍚" },
-	carnes: { name: "Carnes", icon: "🥩" },
-	ensaladas: { name: "Ensaladas", icon: "🥗" },
-	"guiso-potaje": { name: "Guisos y potajes", icon: "🍲" },
-	papas: { name: "Papas", icon: "🥔" },
-	pastas: { name: "Pastas", icon: "🍝" },
-	pescados: { name: "Pescados", icon: "🐟" },
-	pizzas: { name: "Pizzas", icon: "🍕" },
-	verduras: { name: "Verduras", icon: "🥦" },
-	platos: { name: "Otros platos", icon: "🍽️" },
-	panes: { name: "Panes", icon: "🍞" },
-	salsas: { name: "Salsas", icon: "🥫" },
-	postres: { name: "Postres", icon: "🍰" },
-	bebidas: { name: "Bebidas", icon: "🥤" },
+	arroces: "Arroces",
+	carnes: "Carnes",
+	ensaladas: "Ensaladas",
+	"guiso-potaje": "Guisos y potajes",
+	papas: "Papas",
+	pastas: "Pastas",
+	pescados: "Pescados",
+	pizzas: "Pizzas",
+	verduras: "Verduras",
+	platos: "Otros platos",
+	panes: "Panes",
+	salsas: "Salsas",
+	postres: "Postres",
+	bebidas: "Bebidas",
 };
 
 /** Carpeta de la nota → sección. Los postres van juntos aunque tengan subcarpetas. */

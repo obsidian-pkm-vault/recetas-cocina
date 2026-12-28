@@ -1,0 +1,11 @@
+---
+// SVG insertado en la página (sin peticiones). Siempre decorativo: al lado va el texto.
+const icons = import.meta.glob<string>("../icons/*.svg", { eager: true, query: "?raw", import: "default" });
+interface Props {
+	name: string;
+}
+const svg = icons[`../icons/${Astro.props.name}.svg`];
+if (!svg) throw new Error(`Falta el icono ${Astro.props.name}`);
+---
+
+<Fragment set:html={svg.replace("<svg", '<svg class="icon" aria-hidden="true"')} />
