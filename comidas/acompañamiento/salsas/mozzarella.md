@@ -9,6 +9,8 @@ tipo: entrada
 
 # Mozzarella firme vegana
 
+![Recipe Image](https://chefbook-prod.s3.us-west-2.amazonaws.com/1747328373593-a3ef7e7181b606)
+
 ## Ingredientes
 
 - 1 taza de leche de soja sin azúcar

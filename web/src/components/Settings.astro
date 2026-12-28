@@ -1,18 +1,22 @@
 ---
 const groups = [
-	{ key: "scale", label: "Tamaño de letra", options: { "": "Normal", lg: "Grande", xl: "Muy grande", xxl: "Máximo" } },
-	{ key: "theme", label: "Tema", options: { "": "Sistema", light: "Claro", dark: "Oscuro" } },
-	{ key: "contrast", label: "Contraste", options: { "": "Sistema", normal: "Normal", more: "Alto" } },
+	{ key: "scale", label: "Tamaño de letra", icon: "🔠", options: { "": "Normal", lg: "Grande", xl: "Muy grande", xxl: "Máximo" } },
+	{ key: "theme", label: "Tema", icon: "🌓", options: { "": "Sistema", light: "☀️ Claro", dark: "🌙 Oscuro" } },
+	{ key: "contrast", label: "Contraste", icon: "👁️", options: { "": "Sistema", normal: "Normal", more: "Alto" } },
 ];
 ---
 
 <details class="settings">
-	<summary>Ajustes</summary>
+	<summary>
+		<span aria-hidden="true">⚙️</span> Ajustes
+	</summary>
 	<form>
 		{
 			groups.map((group) => (
 				<fieldset>
-					<legend>{group.label}</legend>
+					<legend>
+						<span aria-hidden="true">{group.icon}</span> {group.label}
+					</legend>
 					{Object.entries(group.options).map(([value, label]) => (
 						<label>
 							<input type="radio" name={group.key} value={value} checked={value === ""} />

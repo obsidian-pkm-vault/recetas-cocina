@@ -1,55 +1,117 @@
-// Marcar ingredientes y pasos hechos. Sin JavaScript la receta se lee igual.
+// Ingredientes con casilla; los pasos se tachan al pulsarlos. Sin JavaScript la receta se lee igual.
 const SKIP =
 	/^(notas|descripción|consejos?|fuentes|referencias|video|conservación|consumo)/i;
 const key = `done:${location.pathname}`;
 
-function markable(recipe: HTMLElement): HTMLElement[] {
-	const found: HTMLElement[] = [];
+interface Item {
+	node: HTMLElement;
+	ingredient: boolean;
+}
+
+function markable(recipe: HTMLElement): Item[] {
+	const found: Item[] = [];
 	let skip = false;
+	// Nivel del encabezado "Ingredientes" abierto; 0 si no hay ninguno.
+	let level = 0;
 	for (const node of recipe.children) {
-		if (node.tagName === "H2") skip = SKIP.test(node.textContent ?? "");
-		else if (skip) continue;
-		else if (node.tagName === "UL" || node.tagName === "OL")
-			found.push(...node.querySelectorAll("li"));
-		else if (node.tagName === "P" && !node.querySelector("a"))
-			found.push(node as HTMLElement);
+		const heading = node.tagName.match(/^H([2-4])$/);
+		if (heading) {
+			const depth = Number(heading[1]);
+			const text = node.textContent ?? "";
+			if (depth === 2) skip = SKIP.test(text);
+			if (/^ingrediente/i.test(text)) level = depth;
+			else if (depth <= level) level = 0;
+		} else if (skip) continue;
+		else if (node.tagName === "UL" || node.tagName === "OL") {
+			for (const li of node.querySelectorAll("li"))
+				found.push({ node: li, ingredient: level > 0 });
+		} else if (node.tagName === "P" && !node.querySelector("a")) {
+			found.push({ node: node as HTMLElement, ingredient: level > 0 });
+		}
 	}
 	return found;
 }
 
-/** Pone una casilla delante del texto del elemento, sin incluir sus sublistas. */
-function addCheckbox(item: HTMLElement): HTMLInputElement {
-	const label = document.createElement("label");
-	const box = document.createElement("input");
+/** Mete el texto propio del elemento, sin sus sublistas, en un <span>. */
+function wrapText(item: HTMLElement): HTMLSpanElement {
 	const text = document.createElement("span");
-	box.type = "checkbox";
 	const own = [...item.childNodes].filter(
 		(n) => !(n instanceof HTMLUListElement || n instanceof HTMLOListElement),
 	);
 	text.append(...own);
-	label.append(box, text);
-	item.prepend(label);
+	item.prepend(text);
 	item.classList.add("step");
-	return box;
+	return text;
+}
+
+interface Control {
+	get: () => boolean;
+	set: (done: boolean) => void;
+}
+
+function checkbox({ node }: Item, onChange: () => void): Control {
+	const text = wrapText(node);
+	const label = document.createElement("label");
+	const box = document.createElement("input");
+	box.type = "checkbox";
+	box.addEventListener("change", onChange);
+	label.append(box, text);
+	node.prepend(label);
+	node.classList.add("ingredient");
+	return {
+		get: () => box.checked,
+		set: (done) => {
+			box.checked = done;
+		},
+	};
+}
+
+/** Sin casilla a la vista: se pulsa el propio texto, o Intro y espacio con el teclado. */
+function toggle({ node }: Item, onChange: () => void): Control {
+	const text = wrapText(node);
+	text.tabIndex = 0;
+	text.setAttribute("role", "button");
+	text.setAttribute("aria-pressed", "false");
+	const set = (done: boolean) =>
+		text.setAttribute("aria-pressed", String(done));
+	const get = () => text.getAttribute("aria-pressed") === "true";
+	const flip = () => {
+		set(!get());
+		onChange();
+	};
+	text.addEventListener("click", (event) => {
+		// No tachar al seguir un enlace ni al seleccionar texto para copiarlo.
+		if (!(event.target as Element).closest("a") && !getSelection()?.toString())
+			flip();
+	});
+	text.addEventListener("keydown", (event) => {
+		if (event.target !== text || (event.key !== "Enter" && event.key !== " "))
+			return;
+		event.preventDefault();
+		flip();
+	});
+	return { get, set };
 }
 
 const recipe = document.getElementById("recipe");
 if (recipe) {
 	const reset = document.getElementById("reset") as HTMLButtonElement;
-	const boxes = markable(recipe).map(addCheckbox);
-	const done = new Set<number>(JSON.parse(sessionStorage.getItem(key) ?? "[]"));
-
+	const controls: Control[] = [];
 	const save = () => {
-		const checked = boxes.flatMap((box, i) => (box.checked ? [i] : []));
-		sessionStorage.setItem(key, JSON.stringify(checked));
-		reset.hidden = checked.length === 0;
+		const done = controls.flatMap((control, i) => (control.get() ? [i] : []));
+		sessionStorage.setItem(key, JSON.stringify(done));
+		reset.hidden = done.length === 0;
 	};
-	for (const [i, box] of boxes.entries()) {
-		box.checked = done.has(i);
-		box.addEventListener("change", save);
+	const saved = new Set<number>(
+		JSON.parse(sessionStorage.getItem(key) ?? "[]"),
+	);
+	for (const [i, item] of markable(recipe).entries()) {
+		const control = item.ingredient ? checkbox(item, save) : toggle(item, save);
+		control.set(saved.has(i));
+		controls.push(control);
 	}
 	reset.addEventListener("click", () => {
-		for (const box of boxes) box.checked = false;
+		for (const control of controls) control.set(false);
 		save();
 	});
 	save();

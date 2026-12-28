@@ -34,7 +34,9 @@ const { title, current = "" } = Astro.props;
 		<a class="skip" href="#content">Saltar al contenido</a>
 		<header class="bar">
 			<button type="button" id="menu" aria-controls="sidebar" aria-expanded="false">☰ Recetas</button>
-			<a class="home" href={url()}>Recetario</a>
+			<a class="home" href={url()}>
+				<span aria-hidden="true">🍲</span> Recetario
+			</a>
 			<Settings />
 		</header>
 		<div class="layout">
@@ -48,7 +50,7 @@ const { title, current = "" } = Astro.props;
 					sections.map((section) => (
 						<details open={section.recipes.some((r) => r.slug === current) || current === section.id}>
 							<summary>
-								{section.name} <span class="muted">{section.recipes.length}</span>
+								<span aria-hidden="true">{section.icon}</span> {section.name} <span class="muted">{section.recipes.length}</span>
 							</summary>
 							<ul>
 								{section.recipes.map((r) => (

@@ -27,7 +27,9 @@ const parent = recipe && sectionOf(recipe.category);
 		<Base title={recipe.title} current={recipe.slug}>
 			<article>
 				<p class="muted">
-					<a href={url(`seccion/${parent}`)}>{SECTIONS[parent as keyof typeof SECTIONS]}</a>
+					<a href={url(`seccion/${parent}`)}><span aria-hidden="true">{SECTIONS[parent as keyof typeof SECTIONS].icon}</span>{" "}
+						{SECTIONS[parent as keyof typeof SECTIONS].name}
+					</a>
 					{recipe.time && ` · ${recipe.time}`}
 				</p>
 				<h1>{recipe.title}</h1>
@@ -36,7 +38,10 @@ const parent = recipe && sectionOf(recipe.category);
 					<ul class="chips">
 						{recipe.tags.map((tag: string) => (
 							<li>
-								<span>{tag}</span>
+								<span>
+									{tag in SECTIONS && <span aria-hidden="true">{SECTIONS[tag as keyof typeof SECTIONS].icon} </span>}
+									{tag}
+								</span>
 							</li>
 						))}
 					</ul>
@@ -58,7 +63,9 @@ const parent = recipe && sectionOf(recipe.category);
 		</Base>
 	) : (
 		<Base title={section?.name ?? ""} current={section?.id}>
-			<h1>{section?.name}</h1>
+			<h1>
+				<span aria-hidden="true">{section?.icon}</span> {section?.name}
+			</h1>
 			<Cards recipes={section?.recipes ?? []} />
 		</Base>
 	)

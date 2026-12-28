@@ -39,9 +39,9 @@ function load(): Recipe[] {
 
 export const recipes = load();
 
-export const sections = Object.entries(SECTIONS).map(([id, name]) => ({
+export const sections = Object.entries(SECTIONS).map(([id, section]) => ({
 	id,
-	name,
+	...section,
 	recipes: recipes.filter((r) => sectionOf(r.category) === id),
 }));
 

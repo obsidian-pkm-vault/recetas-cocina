@@ -11,7 +11,7 @@ import { recipes, sections, url } from "../lib/site";
 			sections.map((s) => (
 				<li>
 					<a href={url(`seccion/${s.id}`)}>
-						{s.name} <span class="muted">{s.recipes.length}</span>
+						<span aria-hidden="true">{s.icon}</span> {s.name} <span class="muted">{s.recipes.length}</span>
 					</a>
 				</li>
 			))
@@ -20,7 +20,9 @@ import { recipes, sections, url } from "../lib/site";
 	{
 		sections.map((s) => (
 			<section>
-				<h2>{s.name}</h2>
+				<h2>
+					<span aria-hidden="true">{s.icon}</span> {s.name}
+				</h2>
 				<ul class="columns">
 					{s.recipes.map((r) => (
 						<li>
