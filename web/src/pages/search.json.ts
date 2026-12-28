@@ -5,6 +5,7 @@ export function GET() {
 	const index = recipes.map((r) => ({
 		title: r.title,
 		href: url(r.slug),
+		ingredients: r.ingredients.map(normalize),
 		text: normalize(
 			[r.title, r.category, ...r.tags, ...r.ingredients].join(" "),
 		),

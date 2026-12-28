@@ -1,0 +1,19 @@
+---
+import Icon from "../components/Icon.astro";
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Con lo que tengo" current="cocinar">
+	<h1><Icon name="despensa" /> Cocinar con lo que tengo</h1>
+	<p class="muted">Añade ingredientes de uno en uno. Sal, agua, aceite y pimienta se dan por hechos.</p>
+	<form id="pantry-form">
+		<label for="ingredient">Ingrediente</label>
+		<input id="ingredient" autocomplete="off" enterkeyhint="enter" />
+		<button type="submit">Añadir</button>
+	</form>
+	<ul id="pantry" class="chips" aria-label="Ingredientes que tengo"></ul>
+	<p id="pantry-count" class="muted" role="status"></p>
+	<ol id="matches"></ol>
+	<noscript><p>Este filtro necesita JavaScript.</p></noscript>
+	<script src="../scripts/pantry.ts"></script>
+</Base>

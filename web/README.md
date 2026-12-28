@@ -16,6 +16,7 @@ pnpm build    # genera dist/
 | Qué                             | Cómo                                                                                              | Se guarda                                    |
 | ------------------------------- | ------------------------------------------------------------------------------------------------- | -------------------------------------------- |
 | Buscar por nombre o ingrediente | Campo sobre el listado, o tecla `/`. `Esc` lo vacía                                               | No                                           |
+| Cocinar con lo que tengo | Página `cocinar/`: ordena las recetas por los ingredientes que aprovechan y los que faltan | En el navegador (`localStorage`) |
 | Marcar lo hecho                 | Ingredientes: casilla. Pasos: se tachan al pulsarlos (o Intro/espacio). «Desmarcar todo» al final | En la pestaña (`sessionStorage`), por receta |
 | Tamaño de letra                 | Ajustes: normal, 115 %, 130 %, 150 %                                                              | En el navegador (`localStorage`)             |
 | Tema                            | Ajustes: sistema, claro, oscuro                                                                   | En el navegador                              |

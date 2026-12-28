@@ -7,6 +7,9 @@ import { recipes, sections, url } from "../lib/site";
 <Base title="Inicio">
 	<h1>Recetas de cocina</h1>
 	<p class="muted">{recipes.length} recetas</p>
+	<p>
+		<a class="source" href={url("cocinar")}><Icon name="despensa" /> Cocinar con lo que tengo</a>
+	</p>
 	<ul class="chips">
 		{
 			sections.map((s) => (

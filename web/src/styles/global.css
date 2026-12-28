@@ -279,6 +279,19 @@ ul > .ingredient {
 	padding: 0.5rem 1rem;
 }
 
+#pantry-form {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+}
+#pantry-form input {
+	flex: 1;
+	min-width: min(12rem, 100%);
+}
+#matches li {
+	margin-block: 0.35rem;
+}
 .chips {
 	display: flex;
 	flex-wrap: wrap;

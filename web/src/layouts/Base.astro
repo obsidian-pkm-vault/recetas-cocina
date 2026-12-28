@@ -47,6 +47,11 @@ const { title, current = "" } = Astro.props;
 					<input type="search" id="search" placeholder="Plato o ingrediente" autocomplete="off" />
 				</label>
 				<p id="count" class="muted" role="status"></p>
+				<p>
+					<a href={url("cocinar")} aria-current={current === "cocinar" ? "page" : undefined}>
+						<Icon name="despensa" /> Con lo que tengo
+					</a>
+				</p>
 				{
 					sections.map((section) => (
 						<details open={section.recipes.some((r) => r.slug === current) || current === section.id}>

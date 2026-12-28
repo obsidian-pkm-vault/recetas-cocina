@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { rank } from "../src/lib/pantry.js";
 import { parseRecipe, sectionOf, slugify } from "../src/lib/recipes.js";
 
 test("slugify quita acentos y signos", () => {
@@ -55,4 +56,20 @@ test("la web antigua no cuenta como fuente", () => {
 		'---\nsource: "https://obsidian-pkm-vault.github.io/recetas-cocina/recetas/postres/flan.html"\n---\n\n- x\n',
 	);
 	assert.equal(recipe.source, "");
+});
+
+test("ordena por lo que se aprovecha y por lo que falta", () => {
+	const recipes = [
+		{ id: "a", ingredients: ["2 huevos", "harina", "leche", "sal"] },
+		{ id: "b", ingredients: ["3 huevos", "2 patatas", "aceite de oliva"] },
+		{ id: "c", ingredients: ["semillas de ajonjoli"] },
+	];
+	const found = rank(recipes, ["huevo", "patata", "ajo"]);
+	assert.deepEqual(
+		found.map((r) => [r.recipe.id, r.used, r.missing]),
+		[
+			["b", 2, 0],
+			["a", 1, 2],
+		],
+	);
 });
