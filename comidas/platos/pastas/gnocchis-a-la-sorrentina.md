@@ -18,19 +18,19 @@ total_time: "1 h 30 min"
 
 ## Ingredients
 
-- 🥔 Para los ñoquis
+- Para los ñoquis
 - 2.25 lb (1 kg) de patatas rojas
 - 2 2/3 tazas (300 g) de harina tipo 00
 - 1 huevo mediano
 -     Sal fina al gusto
 -     Sémola de trigo duro (para espolvorear)
-- 🍅 Para la salsa de tomate
+- Para la salsa de tomate
 - 2 1/3 tazas (600 g) de puré de tomate
 - 6 hojas de albahaca
 - 1 diente de ajo
 -     Aceite de oliva virgen extra al gusto
 -     Sal fina al gusto
-- 🧀 Para gratinar
+- Para gratinar
 - 0.5 lb (250 g) de queso mozzarella
 - 2/3 taza (70 g) de Parmigiano Reggiano rallado
 

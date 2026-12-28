@@ -1,5 +1,5 @@
 ---
-nombre: Arroz con leche de coco 🍚
+nombre: Arroz con leche de coco
 fuente: Piloncillo & Vainilla
 dificultad: Novato_Peligroso
 tiempo: X min
@@ -7,7 +7,7 @@ etiquetas: #postre, #arroz, #leche, #coco
 tipo: Postre
 ---
 
-# Arroz con leche de coco 🍚
+# Arroz con leche de coco
 
 ![alt text](img/postres/arroz-con-leche-coco.jpg)
 

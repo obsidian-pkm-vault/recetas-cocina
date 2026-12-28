@@ -7,7 +7,7 @@ etiquetas: #fiambre, #pavo, #casero
 tipo: Entrante
 ---
 
-# Fiambre casero de pavo 🍗
+# Fiambre casero de pavo
 
 ![Imagen del plato](img/platos/fiambre-casero-pavo.jpg)
 

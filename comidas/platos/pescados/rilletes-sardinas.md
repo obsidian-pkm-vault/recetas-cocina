@@ -1,5 +1,5 @@
 ---
-nombre: Rilletes de Sardinas 🐟
+nombre: Rilletes de Sardinas
 fuente: Receta adaptada de La Minoterie y Directo al Paladar
 dificultad: Cocinero_Dominguero
 tiempo: 15 minutos
@@ -7,7 +7,7 @@ etiquetas: #rilletes, #sardinas, #entrante
 tipo: Entrante
 ---
 
-# Rilletes de Sardinas 🐟
+# Rilletes de Sardinas
 
 ![alt text](img/platos/rilletes-sardinas.jpg)
 

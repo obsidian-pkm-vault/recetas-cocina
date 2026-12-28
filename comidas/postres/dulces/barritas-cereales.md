@@ -7,7 +7,7 @@ etiquetas: #avena, #coco, #almendras, #barritas
 tipo: Postre
 ---
 
-# Barritas de Cereales 🍪
+# Barritas de Cereales
 
 ![Imagen de las barritas de cereales](img/postres/barritas-cereales.jpg)
 
