@@ -1,7 +1,7 @@
 ---
 title: "Guiso De Verduras"
 tags: ["verduras", "casero", "principal", "guisado"]
-image: "https://chefbook-prod.s3.us-west-2.amazonaws.com/1748353681169-c3835d5dd6cf3a"
+image: ""
 source: "https://www.recetasnestle.com.ar/recetas/estofado-de-verduras"
 credit: "Recetas Nestlé"
 prep_time: ""
@@ -9,8 +9,6 @@ total_time: ""
 ---
 
 # Guiso De Verduras
-
-![Recipe Image](https://chefbook-prod.s3.us-west-2.amazonaws.com/1748353681169-c3835d5dd6cf3a)
 
 **Tags:** verduras, casero, principal, guisado  
 **Source:** https://www.recetasnestle.com.ar/recetas/estofado-de-verduras  
@@ -35,15 +33,6 @@ total_time: ""
 - 1 Cucharada Páprika
 - 1 Ramita Hierbas Frescas
 
-## Instructions
+## Preparación
 
-1. Pelar las cebollas y cortar en cuartos, lavar las cebollas de verdeo y cortar en rodajas grandes.
-2. Limpiar los ajíes, retirar semillas, cortar en cuartos.
-3. Colocar en una asadera con un hilito de aceite de maíz, tapar con papel de aluminio y cocinar en horno fuerte durante 15 minutos.
-4. Colocar los vegetales en una cacerola, incorporar las papas y las zanahorias cortadas en cubos, el brócoli o la coliflor separada en flores y el choclo partido en rodajas.
-5. Cubrir con el Caldo de Verduras MAGGI caliente, salpimentar perfumar con el laurel. Llevar al fuego y cocinar durante 15 minutos
-6. Incorporar los zapallitos cortados en cubos, las chauchas en trozos sin el hilo.
-7. Cocinar hasta que las papas estén a punto.
-8. Añadir las arvejas y la páprika, mezclar, y espolvorear con las hierbas frescas.
-9. Servir bien caliente.
-
+En la receta original: <https://www.recetasnestle.com.ar/recetas/estofado-de-verduras>
