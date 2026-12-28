@@ -1,17 +1,47 @@
 ---
 import Icon from "../components/Icon.astro";
 import Base from "../layouts/Base.astro";
+import { CATALOG, rank } from "../lib/pantry.js";
+import { normalize } from "../lib/recipes.js";
+import { recipes } from "../lib/site";
+
+const index = recipes.map((r) => ({ ingredients: r.ingredients.map(normalize) }));
+// Solo los ingredientes que de verdad salen en el recetario, los más usados primero.
+const groups = Object.entries(CATALOG).map(([name, items]) => ({
+	name,
+	items: items
+		.map((item) => ({ ...item, count: rank(index, [item.label]).length }))
+		.filter((item) => item.count > 0)
+		.sort((a, b) => b.count - a.count),
+}));
 ---
 
 <Base title="Con lo que tengo" current="cocinar">
 	<h1><Icon name="despensa" /> Cocinar con lo que tengo</h1>
-	<p class="muted">Añade ingredientes de uno en uno. Sal, agua, aceite y pimienta se dan por hechos.</p>
+	<p class="muted">Pulsa lo que tengas. Sal, agua, aceite y pimienta se dan por hechos.</p>
+	{
+		groups.map((group) => (
+			<section>
+				<h2>{group.name}</h2>
+				<ul class="chips picker">
+					{group.items.map((item) => (
+						<li>
+							<button type="button" data-ingredient={item.label} aria-pressed="false">
+								<Icon name={item.icon} /> {item.label} <span class="muted">{item.count}</span>
+							</button>
+						</li>
+					))}
+				</ul>
+			</section>
+		))
+	}
 	<form id="pantry-form">
-		<label for="ingredient">Ingrediente</label>
+		<label for="ingredient">Otro ingrediente</label>
 		<input id="ingredient" autocomplete="off" enterkeyhint="enter" />
 		<button type="submit">Añadir</button>
 	</form>
-	<ul id="pantry" class="chips" aria-label="Ingredientes que tengo"></ul>
+	<h2>Recetas</h2>
+	<ul id="pantry" class="chips" aria-label="Ingredientes elegidos"></ul>
 	<p id="pantry-count" class="muted" role="status"></p>
 	<ol id="matches"></ol>
 	<noscript><p>Este filtro necesita JavaScript.</p></noscript>

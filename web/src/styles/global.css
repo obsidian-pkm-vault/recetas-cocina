@@ -279,6 +279,20 @@ ul > .ingredient {
 	padding: 0.5rem 1rem;
 }
 
+.picker button {
+	border-radius: 2rem;
+}
+.picker button[aria-pressed="true"] {
+	background: var(--accent);
+	border-color: var(--accent);
+	color: var(--bg);
+}
+.picker button[aria-pressed="true"] .icon {
+	stroke: currentColor;
+}
+.picker button[aria-pressed="true"] .muted {
+	color: inherit;
+}
 #pantry-form {
 	display: flex;
 	flex-wrap: wrap;

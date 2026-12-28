@@ -1,28 +1,94 @@
-// "¿Qué cocino con lo que tengo?": puntúa cada receta según los ingredientes disponibles.
+// "¿Qué cocino con lo que tengo?": catálogo de ingredientes y puntuación de recetas.
 import { normalize } from "./recipes.js";
+
+/**
+ * names: cómo se llama lo mismo (las notas mezclan el español de España y el de América).
+ * includes: lo que también vale al elegirlo ("Pescado" encuentra "merluza", no al revés).
+ */
+const item = (label, icon, names = [], includes = []) => ({
+	label,
+	icon,
+	names: [label, ...names],
+	includes,
+});
+
+export const CATALOG = {
+	Verduras: [
+		item("Cebolla", "cebolla", [], ["cebolleta"]),
+		item("Ajo", "ajo"),
+		item("Tomate", "tomate"),
+		item("Patata", "papas", ["papa"]),
+		item("Zanahoria", "verduras"),
+		item("Pimiento", "pimiento", ["morrón"]),
+		item("Calabacín", "calabacin", ["zapallito"]),
+		item("Calabaza", "calabaza", ["zapallo"]),
+		item("Champiñón", "champinon", [], ["seta"]),
+		item("Espinaca", "hoja", [], ["acelga"]),
+		item("Puerro", "puerro"),
+		item("Perejil", "hoja"),
+	],
+	Frutas: [
+		item("Limón", "limon"),
+		item("Manzana", "manzana"),
+		item("Plátano", "platano", ["banana"]),
+	],
+	"Carne y pescado": [
+		item("Pollo", "pollo"),
+		item("Ternera", "carnes", [], ["carne"]),
+		item("Cerdo", "cerdo", [], ["jamón", "bacon", "panceta"]),
+		item("Chorizo", "chorizo"),
+		item("Pescado", "pescados", [], ["merluza", "bacalao", "salmón", "atún"]),
+		item("Gamba", "gambas", ["camarón", "langostino"]),
+	],
+	"Huevos y lácteos": [
+		item("Huevo", "huevo", [], ["yema", "clara"]),
+		item("Leche", "leche"),
+		item("Queso", "queso", [], ["mozzarella", "parmesano"]),
+		item("Mantequilla", "mantequilla", ["manteca"]),
+		item("Nata", "nata", ["crema de leche"]),
+	],
+	Despensa: [
+		item("Harina", "harina"),
+		item("Azúcar", "azucar"),
+		item("Arroz", "arroces"),
+		item("Pasta", "pastas", [], ["espagueti", "fideo", "macarrón"]),
+		item("Pan", "panes"),
+		item(
+			"Legumbres",
+			"legumbres",
+			["legumbre"],
+			["lenteja", "garbanzo", "alubia"],
+		),
+		item("Guisante", "legumbres", ["arveja"]),
+		item("Nuez", "nueces", ["nueces"], ["almendra"]),
+		item("Chocolate", "chocolate", [], ["cacao"]),
+		item("Vino", "vino"),
+		item("Vinagre", "salsas"),
+		item("Caldo", "guiso-potaje"),
+	],
+};
+
+const ITEMS = Object.values(CATALOG).flat();
 
 // Se dan por hechos en cualquier cocina: no cuentan como algo que falte.
 const STAPLES = ["sal", "agua", "aceite", "pimienta"];
 
-// Las notas mezclan el español de España y el de América.
-const SYNONYMS = [
-	["patata", "papa"],
-	["calabacin", "zapallito"],
-	["guisante", "arveja"],
-	["pimiento", "morron"],
-	["gamba", "camaron", "langostino"],
-];
-
 const stemOf = (term) => normalize(term).replace(/(es|s)$/, "");
+const find = (term) =>
+	ITEMS.find((i) => i.names.some((name) => stemOf(name) === stemOf(term)));
 
-/** Singular o plural como palabra entera: "ajo" no coincide con "ajonjoli". */
-const matcher = (term) => {
-	const stem = stemOf(term);
-	if (!stem) return null;
-	const group = SYNONYMS.find((words) => words.some((w) => stemOf(w) === stem));
-	const stems = group ? group.map(stemOf) : [stem];
-	return new RegExp(`\\b(${stems.join("|")})(es|s)?\\b`);
-};
+/** Identifica un ingrediente escrito de cualquier forma: "huevos" y "Huevo" son el mismo. */
+export const idOf = (term) => find(term)?.label ?? stemOf(term);
+
+/** Palabra entera en singular o plural: "ajo" no coincide con "ajonjoli". */
+export function matcher(term) {
+	const found = find(term);
+	const terms = found ? [...found.names, ...found.includes] : [term];
+	const stems = terms.map(stemOf).filter(Boolean);
+	return stems.length
+		? new RegExp(`\\b(${stems.join("|")})(e|es|s)?\\b`)
+		: null;
+}
 
 const STAPLE_PATTERNS = STAPLES.map(matcher);
 

@@ -1,4 +1,4 @@
-import { rank } from "../lib/pantry.js";
+import { idOf, rank } from "../lib/pantry.js";
 import { normalize } from "../lib/recipes.js";
 
 interface Entry {
@@ -15,6 +15,10 @@ const list = document.getElementById("pantry") as HTMLElement;
 const count = document.getElementById("pantry-count") as HTMLElement;
 const matches = document.getElementById("matches") as HTMLElement;
 
+const picks = [
+	...document.querySelectorAll<HTMLButtonElement>("[data-ingredient]"),
+];
+
 const pantry: string[] = JSON.parse(localStorage.getItem(KEY) ?? "[]");
 const index: Promise<Entry[]> = fetch(document.body.dataset.index ?? "").then(
 	(r) => r.json(),
@@ -22,6 +26,12 @@ const index: Promise<Entry[]> = fetch(document.body.dataset.index ?? "").then(
 
 async function render() {
 	localStorage.setItem(KEY, JSON.stringify(pantry));
+	const chosen = new Set(pantry.map(idOf));
+	for (const pick of picks)
+		pick.setAttribute(
+			"aria-pressed",
+			String(chosen.has(pick.dataset.ingredient ?? "")),
+		);
 	list.replaceChildren(
 		...pantry.map((name) => {
 			const item = document.createElement("li");
@@ -59,13 +69,26 @@ async function render() {
 			: `${found.length} ${found.length === 1 ? "receta" : "recetas"}`;
 }
 
+/** Añade si no está, sea cual sea la forma en que se escribió. */
+function add(name: string) {
+	if (normalize(name) && !pantry.some((p) => idOf(p) === idOf(name)))
+		pantry.push(name);
+}
+
+for (const pick of picks) {
+	pick.addEventListener("click", () => {
+		const id = pick.dataset.ingredient ?? "";
+		const at = pantry.findIndex((p) => idOf(p) === id);
+		if (at < 0) pantry.push(id);
+		else pantry.splice(at, 1);
+		render();
+	});
+}
+
 form.addEventListener("submit", (event) => {
 	event.preventDefault();
 	// Se puede pegar una lista separada por comas.
-	for (const part of input.value.split(",")) {
-		const name = part.trim();
-		if (normalize(name) && !pantry.includes(name)) pantry.push(name);
-	}
+	for (const part of input.value.split(",")) add(part.trim());
 	input.value = "";
 	render();
 });

@@ -78,3 +78,13 @@ test("entiende que patata y papa son lo mismo", () => {
 	const found = rank([{ ingredients: ["4 papas medianas"] }], ["patata"]);
 	assert.equal(found.length, 1);
 });
+
+test("plurales, y un grupo incluye lo suyo pero no al revés", () => {
+	const recipes = [{ ingredients: ["2 tomates", "200 g de merluza"] }];
+	assert.equal(rank(recipes, ["tomates"])[0].used, 1);
+	assert.equal(rank(recipes, ["Pescado"])[0].used, 1);
+	assert.equal(
+		rank([{ ingredients: ["pescado blanco"] }], ["merluza"]).length,
+		0,
+	);
+});
