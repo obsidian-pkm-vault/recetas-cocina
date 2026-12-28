@@ -1,0 +1,24 @@
+---
+import { type Recipe, url } from "../lib/site";
+import Photo from "./Photo.astro";
+
+interface Props {
+	recipes: Recipe[];
+}
+const { recipes } = Astro.props;
+---
+
+<ul class="cards">
+	{
+		recipes.map((recipe) => (
+			<li>
+				<a href={url(recipe.slug)}>
+					<span class="thumb">
+						<Photo recipe={recipe} width={480} />
+					</span>
+					<span class="name">{recipe.title}</span>
+				</a>
+			</li>
+		))
+	}
+</ul>

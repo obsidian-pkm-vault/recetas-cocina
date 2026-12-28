@@ -1,0 +1,260 @@
+:root {
+	color-scheme: light dark;
+	--bg: light-dark(#fff, #1e1e1e);
+	--panel: light-dark(#f6f6f6, #262626);
+	--text: light-dark(#222, #dadada);
+	--muted: light-dark(#6b6b6b, #999);
+	--line: light-dark(#e0e0e0, #383838);
+	--accent: light-dark(#6a4bd1, #a68bfa);
+	--radius: 0.75rem;
+	--gap: 1rem;
+}
+:root[data-theme="light"] {
+	color-scheme: light;
+}
+:root[data-theme="dark"] {
+	color-scheme: dark;
+}
+
+* {
+	box-sizing: border-box;
+}
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--text);
+	font:
+		1rem / 1.6 system-ui,
+		sans-serif;
+}
+a {
+	color: var(--accent);
+}
+img {
+	max-width: 100%;
+	height: auto;
+}
+h1,
+h2 {
+	line-height: 1.25;
+	text-wrap: balance;
+}
+h2 {
+	margin-top: 2rem;
+}
+:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+}
+button,
+input {
+	font: inherit;
+	color: inherit;
+	background: var(--bg);
+	border: 1px solid var(--line);
+	border-radius: 0.5rem;
+	padding: 0.4rem 0.75rem;
+}
+button {
+	cursor: pointer;
+}
+
+.muted {
+	color: var(--muted);
+	font-size: 0.875rem;
+}
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+}
+.skip {
+	position: absolute;
+	left: -999rem;
+}
+.skip:focus {
+	left: var(--gap);
+	top: var(--gap);
+	z-index: 2;
+}
+
+.layout {
+	display: grid;
+	grid-template-columns: 17rem minmax(0, 1fr) 15rem;
+	min-height: 100dvh;
+}
+#sidebar,
+aside {
+	background: var(--panel);
+	padding: var(--gap);
+	position: sticky;
+	top: 0;
+	height: 100dvh;
+	overflow-y: auto;
+	font-size: 0.925rem;
+}
+#sidebar ul,
+aside ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+#sidebar ul ul {
+	padding-left: 0.75rem;
+	border-left: 1px solid var(--line);
+}
+#sidebar a,
+#sidebar summary,
+aside li a {
+	display: block;
+	padding: 0.2rem 0.4rem;
+	border-radius: 0.4rem;
+	color: var(--text);
+	text-decoration: none;
+}
+#sidebar summary {
+	display: list-item;
+	cursor: pointer;
+}
+#sidebar a:hover,
+aside li a:hover,
+#sidebar [aria-current="page"] {
+	background: var(--line);
+}
+.home {
+	font-weight: 600;
+	margin-top: 0;
+}
+.search input {
+	width: 100%;
+}
+main {
+	width: 100%;
+	max-width: 52rem;
+	margin-inline: auto;
+	padding: 2rem clamp(1rem, 4vw, 3rem);
+}
+article li {
+	margin-block: 0.25rem;
+}
+.hero {
+	display: block;
+	width: 100%;
+	max-height: 28rem;
+	object-fit: cover;
+	border-radius: var(--radius);
+}
+.source {
+	display: inline-block;
+	border: 1px solid var(--accent);
+	border-radius: 0.5rem;
+	padding: 0.5rem 1rem;
+}
+
+.chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	list-style: none;
+	padding: 0;
+}
+.chips a,
+.chips span:not(.muted) {
+	display: inline-block;
+	border: 1px solid var(--line);
+	border-radius: 2rem;
+	padding: 0.25rem 0.75rem;
+	text-decoration: none;
+}
+
+.cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(11rem, 100%), 1fr));
+	gap: var(--gap);
+	list-style: none;
+	padding: 0;
+}
+.cards a {
+	display: block;
+	height: 100%;
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	overflow: hidden;
+	color: var(--text);
+	text-decoration: none;
+}
+.cards a:hover {
+	border-color: var(--accent);
+}
+.thumb {
+	display: block;
+	aspect-ratio: 4 / 3;
+	background: var(--panel);
+}
+.thumb img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+.name {
+	display: block;
+	padding: 0.5rem 0.75rem;
+}
+
+.bar {
+	display: none;
+}
+
+@media (width < 70rem) {
+	.layout {
+		grid-template-columns: 16rem minmax(0, 1fr);
+	}
+	aside {
+		grid-column: 2;
+		position: static;
+		height: auto;
+		background: none;
+	}
+}
+
+@media (width < 48rem) {
+	.bar {
+		display: flex;
+		align-items: center;
+		gap: var(--gap);
+		position: sticky;
+		top: 0;
+		z-index: 1;
+		padding: 0.5rem var(--gap);
+		background: var(--panel);
+		border-bottom: 1px solid var(--line);
+	}
+	.layout {
+		display: block;
+	}
+	#sidebar {
+		display: none;
+		position: static;
+		height: auto;
+		max-height: 70dvh;
+	}
+	#sidebar.open {
+		display: block;
+	}
+	aside {
+		padding-inline: var(--gap);
+	}
+}
+
+@media print {
+	#sidebar,
+	aside,
+	.bar {
+		display: none;
+	}
+	.layout {
+		display: block;
+	}
+}

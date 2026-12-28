@@ -1,0 +1,29 @@
+---
+import Base from "../layouts/Base.astro";
+import { recipes, tree, url } from "../lib/site";
+
+const count = (slug: string) => recipes.filter((r) => r.category === slug || r.category.startsWith(`${slug}/`)).length;
+---
+
+<Base title="Inicio">
+	<h1>Recetas de cocina</h1>
+	<p class="muted">{recipes.length} recetas. Busca por nombre o ingrediente en el menú.</p>
+	{
+		tree.folders.map((root) => (
+			<section>
+				<h2>
+					<a href={url(root.slug)}>{root.name}</a>
+				</h2>
+				<ul class="chips">
+					{root.folders.map((child) => (
+						<li>
+							<a href={url(child.slug)}>
+								{child.name} <span class="muted">{count(child.slug)}</span>
+							</a>
+						</li>
+					))}
+				</ul>
+			</section>
+		))
+	}
+</Base>

@@ -1,0 +1,65 @@
+---
+import Cards from "../components/Cards.astro";
+import Photo from "../components/Photo.astro";
+import Base from "../layouts/Base.astro";
+import { categoryName } from "../lib/recipes.js";
+import { type Folder, folders, type Recipe, recipes, url } from "../lib/site";
+
+export function getStaticPaths() {
+	return [
+		...recipes.map((recipe) => ({ params: { slug: recipe.slug }, props: { recipe, folder: undefined } })),
+		...folders.map((folder) => ({ params: { slug: folder.slug }, props: { recipe: undefined, folder } })),
+	];
+}
+
+interface Props {
+	recipe?: Recipe;
+	folder?: Folder;
+}
+const { recipe, folder } = Astro.props;
+const inside = folder
+	? recipes.filter((r) => r.category === folder.slug || r.category.startsWith(`${folder.slug}/`))
+	: [];
+---
+
+{
+	recipe ? (
+		<Base title={recipe.title} current={recipe.slug} sections={recipe.sections}>
+			<article>
+				<p class="muted">
+					{recipe.category.split("/").map((part: string, i: number, all: string[]) => (
+						<>
+							{i > 0 && " › "}
+							<a href={url(all.slice(0, i + 1).join("/"))}>{categoryName(part)}</a>
+						</>
+					))}
+					{recipe.time && ` · ${recipe.time}`}
+				</p>
+				<h1>{recipe.title}</h1>
+				<Photo recipe={recipe} width={900} eager class="hero" />
+				{recipe.tags.length > 0 && (
+					<ul class="chips">
+						{recipe.tags.map((tag: string) => (
+							<li>
+								<span>{tag}</span>
+							</li>
+						))}
+					</ul>
+				)}
+				<Fragment set:html={recipe.html} />
+				{recipe.source && !recipe.html.includes(`href="${recipe.source}"`) && (
+					<p>
+						<a class="source" href={recipe.source} rel="noopener noreferrer">
+							Ver receta original
+						</a>
+					</p>
+				)}
+			</article>
+		</Base>
+	) : (
+		<Base title={folder?.name ?? ""} current={folder?.slug}>
+			<h1>{folder?.name}</h1>
+			<Cards recipes={inside} />
+		</Base>
+	)
+}

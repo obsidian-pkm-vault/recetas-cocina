@@ -1,0 +1,22 @@
+---
+import { Image } from "astro:assets";
+import { photo, type Recipe } from "../lib/site";
+
+interface Props {
+	recipe: Recipe;
+	width: number;
+	eager?: boolean;
+	class?: string;
+}
+const { recipe, width, eager = false, class: className } = Astro.props;
+const src = photo(recipe);
+const loading = eager ? "eager" : "lazy";
+---
+
+{
+	typeof src === "string" ? (
+		<img class={className} src={src} alt={recipe.title} loading={loading} decoding="async" />
+	) : src ? (
+		<Image class={className} src={src} alt={recipe.title} width={Math.min(width, src.width)} loading={loading} />
+	) : null
+}
