@@ -60,6 +60,7 @@ El vault de recetas de cocina escrito en formato amrkdown para [obsidian.md](htt
 - [[sopa-san-pancracio]]
 
 ### pastas
+- [[canelones-con-foie-gras]]
 - [[espaguetis-carbonara]]
 - [[pizza]]
 
